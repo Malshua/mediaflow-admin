@@ -33,36 +33,42 @@ const Dashboard = () => {
       amount: dash_stats?.overview?.totalCampaigns,
       icon: <MdCamera className="text-[#7E00CC] text-xl" />,
       bg_color: "#FBF5FF",
+      href: AdminRoutes.CAMPAIGNS,
     },
     {
       title: "Total Media Plans",
       amount: dash_stats?.overview?.totalMediaPlans,
       icon: <IoVideocam className="text-[#EE9659] text-xl" />,
       bg_color: "#FDF3ED",
+      href: AdminRoutes.MEDIA_PLANS,
     },
     {
       title: "Total Users",
       amount: dash_stats?.overview?.totalUsers,
       icon: <LuUsers className="text-[#D99BFF] text-xl" />,
       bg_color: "#FBF5FF",
+      href: AdminRoutes.USERS,
     },
     {
       title: "Approved Media Plans",
       amount: dash_stats?.mediaPlansBreakdown?.approved,
       icon: <IoMdCheckmarkCircleOutline className="text-[#3CEC9A] text-xl" />,
       bg_color: "#ECFDF5",
+      href: `${AdminRoutes.MEDIA_PLANS}?status=approved`,
     },
     {
       title: "Pending Media Plans",
       amount: dash_stats?.mediaPlansBreakdown?.pending,
       icon: <GrInProgress className="text-[#E6B800] text-xl" />,
       bg_color: "#FFF9E6",
+      href: `${AdminRoutes.MEDIA_PLANS}?status=pending`,
     },
     {
       title: "Rejected Media Plans",
       amount: dash_stats?.mediaPlansBreakdown?.rejected,
       icon: <ImCancelCircle className="text-[#E5484D] text-xl" />,
       bg_color: "#FDECEC",
+      href: `${AdminRoutes.MEDIA_PLANS}?status=rejected`,
     },
   ];
 
@@ -116,6 +122,7 @@ const Dashboard = () => {
                     amount={dash.amount}
                     icon={dash?.icon}
                     bg_color={dash?.bg_color}
+                    href={dash?.href}
                     key={i}
                   />
                 ))}
@@ -139,7 +146,7 @@ const Dashboard = () => {
           </div>
 
           {/* Recent activity */}
-          <div className="mb-10 bg-white rounded-xl shadow">
+          <div className="mb-10 bg-card rounded-xl shadow">
             <RecentActivity activities={dash_stats?.recentActivity} />
           </div>
         </div>

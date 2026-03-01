@@ -9,3 +9,13 @@ export const useInvalidateMedia = () => {
 
   return { RefetchMediaPlan };
 };
+
+export const useInvalidateFeedback = () => {
+  const queryClient = useQueryClient();
+
+  const RefetchFeedback = () => {
+    queryClient.invalidateQueries({ queryKey: ["admin-feedback"] });
+  };
+
+  return { RefetchFeedback };
+};

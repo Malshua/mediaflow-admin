@@ -107,7 +107,7 @@ const ActivityLogs = () => {
         const data = info.row.original;
 
         return (
-          <div>
+          <div onClick={(e) => e.stopPropagation()}>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="h-8 w-8 p-0">
@@ -129,7 +129,6 @@ const ActivityLogs = () => {
                     setData(data);
                     handleApprove();
                   }}
-                  disabled
                 >
                   Approve plan
                 </DropdownMenuItem>
@@ -165,9 +164,9 @@ const ActivityLogs = () => {
 
   return (
     <section className="mx-auto sm:px-5 md:px-10 pb-5 xl:px-20 border-x border-[#E2E8F0] pt-7 md:mt-14">
-      <div className="bg-white p-5 shadow-sm rounded-lg mx-4 mt-10">
+      <div className="bg-card p-5 shadow-sm rounded-lg mx-4 mt-10">
         <div className="flex items-center justify-between mb-5 md:px-4">
-          <h1 className="font-bold text-lg md:text-xl text-gray-700">
+          <h1 className="font-bold text-lg md:text-xl text-foreground">
             Media Plans
           </h1>
           <div>
@@ -175,6 +174,15 @@ const ActivityLogs = () => {
               open={isOpen}
               onClose={() => setIsOpen(false)}
               data={data}
+              onApprove={handleApprove}
+              onReject={(data) => {
+                setData(data);
+                setOpenReject(true);
+              }}
+              onReprompt={(data) => {
+                setData(data);
+                setOpenReprompt(true);
+              }}
             />
             <RejectMediaPlan
               openModal={openReject}
@@ -202,6 +210,10 @@ const ActivityLogs = () => {
                 setCurrentPage={setCurrentPage}
                 totalPage={info?.pagination?.totalPages}
                 count={info?.pagination?.total}
+                onRowClick={(rowData: any) => {
+                  setData(rowData);
+                  setIsOpen(true);
+                }}
               />
             </div>
             <div className="block md:hidden">
@@ -209,7 +221,11 @@ const ActivityLogs = () => {
                 return (
                   <div
                     key={i}
-                    className="border px-2 py-4 rounded-md flex items-start justify-between"
+                    className="border px-2 py-4 rounded-md flex items-start justify-between cursor-pointer hover:bg-accent transition-colors"
+                    onClick={() => {
+                      setData(ro);
+                      setIsOpen(true);
+                    }}
                   >
                     <div className="">
                       <div className="flex flex-col gap-1">
@@ -228,7 +244,7 @@ const ActivityLogs = () => {
                     </div>
 
                     <div className="flex flex-col items-end gap-10">
-                      <>
+                      <div onClick={(e) => e.stopPropagation()}>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" className="h-8 w-8 p-0">
@@ -250,7 +266,6 @@ const ActivityLogs = () => {
                                 setData(ro);
                                 handleApprove();
                               }}
-                              disabled
                             >
                               Approve plan
                             </DropdownMenuItem>
@@ -270,7 +285,7 @@ const ActivityLogs = () => {
                             <DropdownMenuItem
                               className="text-red-500"
                               onClick={() => {
-                                setData(data);
+                                setData(ro);
                                 setOpenReject(true);
                               }}
                             >
@@ -278,7 +293,7 @@ const ActivityLogs = () => {
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
-                      </>
+                      </div>
                       <div className="pr-2">
                         {
                           <GetStatusBadge

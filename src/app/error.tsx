@@ -3,7 +3,7 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import React from "react";
 import { Routes } from "@/utilities/routes";
 import { media_logo } from "../../public/images";
@@ -44,7 +44,7 @@ const Error = () => {
 
             <div className="w-fit mx-auto">
               <button
-                onClick={() => router.reload()}
+                onClick={() => router.refresh()}
                 className="block w-full py-2 px-8 bg-primary text-white text-center rounded-lg"
               >
                 Try again

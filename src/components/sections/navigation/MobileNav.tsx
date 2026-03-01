@@ -13,6 +13,9 @@ import { IoLogoStackoverflow, IoNotificationsOutline } from "react-icons/io5";
 import { media_logo } from "../../../../public/images";
 import { usePathname, useRouter } from "next/navigation";
 import { CiLogout } from "react-icons/ci";
+import { FaShareAlt } from "react-icons/fa";
+import { MdFeedback } from "react-icons/md";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 interface NavLinksProps {
   item: {
@@ -45,6 +48,16 @@ const NavLinks = [
     icon: <IoLogoStackoverflow />,
   },
   {
+    label: "Feedback",
+    link: AdminRoutes.FEEDBACK,
+    icon: <MdFeedback className="h-4 w-4" />,
+  },
+  {
+    label: "Social Accounts",
+    link: AdminRoutes.SOCIAL_ACCOUNTS,
+    icon: <FaShareAlt className="h-4 w-4" />,
+  },
+  {
     label: "LogOut",
     link: AdminRoutes.LOGOUT,
     icon: <CiLogout className="text-red-500" />,
@@ -68,7 +81,7 @@ const Navitem = ({ item, closeNav }: NavLinksProps) => {
         className={`flex items-center gap-2 py-2.5 px-2 rounded-sm font-medium text-sm all__trans ${
           pathname.includes(item.link)
             ? "bg-gradient-to-tr from-purple-950 via-fuchsia-900 to-purple-800 text-white"
-            : "text-[#334155]"
+            : "text-muted-foreground"
         }`}
       >
         <div>{item.icon}</div>
@@ -86,7 +99,7 @@ const MobileNavBody = ({ mobileNavOpen, setMobileNavOpen }: any) => {
   return (
     <>
       <div
-        className={`z-50 flex flex-col fixed top-0 left-0 bottom-0 h-full bg-white p-4 w-80 sm:w-96 transition-all ease-in-out duration-300 overflow-y-auto scrollbar-hidden ${
+        className={`z-50 flex flex-col fixed top-0 left-0 bottom-0 h-full bg-background p-4 w-80 sm:w-96 transition-all ease-in-out duration-300 overflow-y-auto scrollbar-hidden ${
           mobileNavOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -148,8 +161,11 @@ const MobileNav = () => {
           <p className="capitalize text-lg font-medium">{firstRoute}</p>
         </div>
 
-        <div className="text-2xl text-primary-default relative inline-flex">
-          <IoNotificationsOutline className="" />
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <div className="text-2xl text-primary-default relative inline-flex">
+            <IoNotificationsOutline className="" />
+          </div>
         </div>
       </div>
 

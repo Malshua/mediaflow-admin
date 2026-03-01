@@ -7,7 +7,7 @@ import {
 
 // login
 export const useLogin = () => {
-  const endpoint = `${process.env.BASE_URL}/api/login`;
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/login`;
   const mutation = useMutation({
     mutationFn: (data) => serverRequest().post(endpoint, data),
   });

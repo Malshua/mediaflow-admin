@@ -7,7 +7,9 @@ const AdminRoutes = {
   DASHBOARD: "/dashboard",
   CAMPAIGNS: "/campaigns",
   MEDIA_PLANS: "/media-plans",
+  FEEDBACK: "/feedback",
   USERS: "/users",
+  SOCIAL_ACCOUNTS: "/social-accounts",
 };
 
 export { AdminRoutes };

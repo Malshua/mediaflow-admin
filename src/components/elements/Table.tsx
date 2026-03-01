@@ -20,6 +20,7 @@ const Table = ({
   isCheckboxed,
   rowSelection,
   setRowSelection,
+  onRowClick,
 }: any) => {
   const columnsWithCheckbox = [
     {
@@ -60,11 +61,11 @@ const Table = ({
   });
 
   return (
-    <div className="w-full bg-white">
+    <div className="w-full bg-card">
       {/* pagination */}
 
       {top && (
-        <div className="bg-white w-full pb-6 px-6 flex items-center justify-between">
+        <div className="bg-card w-full pb-6 px-6 flex items-center justify-between">
           {count && (
             <div className="text-sm text-muted">
               Showing {data?.length} out of {count} results
@@ -92,7 +93,7 @@ const Table = ({
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="text-left text-sm text-white font-bold uppercase whitespace-nowrap border-b border-gray-200 py-5 px-5"
+                    className="text-left text-sm text-white font-bold uppercase whitespace-nowrap border-b border-border py-5 px-5"
                   >
                     {header.isPlaceholder
                       ? null
@@ -105,13 +106,17 @@ const Table = ({
               </tr>
             ))}
           </thead>
-          <tbody className="bg-white">
+          <tbody className="bg-card">
             {table?.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="relative border-y border-light">
+              <tr
+                key={row.id}
+                className={`relative border-y border-light ${onRowClick ? 'cursor-pointer hover:bg-accent transition-colors' : ''}`}
+                onClick={() => onRowClick && onRowClick(row.original)}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <td
                     key={cell.id}
-                    className="text-sm text-gray-700 font-normal capitalize whitespace-nowrap py-[14px] px-5 border-b border-gray-200"
+                    className="text-sm text-foreground font-normal capitalize whitespace-nowrap py-[14px] px-5 border-b border-border"
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
@@ -123,7 +128,7 @@ const Table = ({
       </div>
 
       {/* pagination */}
-      <div className="bg-white w-full pt-8 pb-6 px-6 flex items-center justify-between">
+      <div className="bg-card w-full pt-8 pb-6 px-6 flex items-center justify-between">
         {count && (
           <div className="text-sm">
             Showing {data?.length} out of {count} results
