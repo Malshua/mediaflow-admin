@@ -25,6 +25,8 @@ import { GoPlusCircle } from "react-icons/go";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { AdminRoutes } from "@/constants/AdminRoutes";
+import { motion } from "framer-motion";
+import { FiUser, FiMail, FiBriefcase } from "react-icons/fi";
 
 const UsersTable = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -118,16 +120,24 @@ const UsersTable = () => {
           : ""
       } pb-5 `}
     >
-      <div
-        className={`bg-white ${
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className={`bg-card ${
           Correct ? "p-5 mx-4 mt-10 shadow-sm rounded-lg" : ""
         }  `}
       >
-        <div className={`flex flex-col ${Correct ? "mb-5 md:px-4" : ""}`}>
-          <h1 className="font-bold text-lg md:text-xl text-gray-700">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className={`flex flex-col ${Correct ? "mb-5 md:px-4" : ""}`}
+        >
+          <h1 className="font-bold text-lg md:text-xl text-foreground">
             User Management
           </h1>
-          <p className="text-[10px] sm:text-sm">
+          <p className="text-[10px] sm:text-sm text-muted-foreground">
             Manage users, view profiles and perform administrative actions
           </p>
           <div>
@@ -137,7 +147,40 @@ const UsersTable = () => {
               data={data}
             />
           </div>
-        </div>
+        </motion.div>
+
+        {/* Stats Summary */}
+        {info?.pagination?.total && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 md:px-4"
+          >
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
+              <p className="text-xs text-blue-600 font-medium mb-1">Total Users</p>
+              <p className="text-2xl font-bold text-blue-700">{info?.pagination?.total || 0}</p>
+            </div>
+            <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+              <p className="text-xs text-green-600 font-medium mb-1">Active</p>
+              <p className="text-2xl font-bold text-green-700">
+                {info?.users?.filter((u: any) => u.detailsSubmitted).length || 0}
+              </p>
+            </div>
+            <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-lg border border-yellow-200">
+              <p className="text-xs text-yellow-600 font-medium mb-1">Inactive</p>
+              <p className="text-2xl font-bold text-yellow-700">
+                {info?.users?.filter((u: any) => !u.detailsSubmitted).length || 0}
+              </p>
+            </div>
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg border border-purple-200">
+              <p className="text-xs text-purple-600 font-medium mb-1">Industries</p>
+              <p className="text-2xl font-bold text-purple-700">
+                {new Set(info?.users?.map((u: any) => u.industry).filter(Boolean)).size || 0}
+              </p>
+            </div>
+          </motion.div>
+        )}
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:gap-3 mb-3">
           <div className="flex items-center py-4 w-full md:w-[50%]">
@@ -184,68 +227,67 @@ const UsersTable = () => {
                 count={info?.pagination?.total}
               />
             </div>
-            <div className="block md:hidden">
+            <div className="block md:hidden space-y-3">
               {info?.users.map((ro: any, i: number) => {
                 return (
-                  <div
+                  <motion.div
                     key={i}
-                    className="border px-2 py-4 rounded-md flex items-start justify-between"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05, duration: 0.3 }}
+                    whileHover={{ scale: 1.01 }}
+                    className="border border-border px-4 py-4 rounded-xl bg-card shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                    onClick={() => {
+                      setData(ro);
+                      setIsOpen(true);
+                    }}
                   >
-                    <div className="">
-                      <div className="flex flex-col gap-1">
-                        <div className="font-semibold text-lg">
-                          {ro?.fullName}
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        {/* Name */}
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-10 h-10 bg-gradient-to-tr from-purple-950 via-fuchsia-900 to-purple-800 rounded-full flex items-center justify-center">
+                            <FiUser className="text-white text-lg" />
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-base text-foreground">
+                              {ro?.fullName || "N/A"}
+                            </h3>
+                            <p className="text-xs text-muted-foreground capitalize">
+                              {ro?.position || "No position"}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="whitespace-nowrap capitalize text-xs sm:text-sm font-medium">
-                          {ro?.email}
+                        {/* Email */}
+                        <div className="flex items-center gap-2 mb-2 text-sm text-muted-foreground">
+                          <FiMail className="text-muted-foreground" />
+                          <span className="truncate">{ro?.email}</span>
                         </div>
 
-                        <div className="w-fit py-1 flex items-center gap-2 text-xs sm:text-sm rounded-2xl font-medium capitalize">
-                          Industry: {ro?.industry}
+                        {/* Industry & Company */}
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <FiBriefcase className="text-muted-foreground" />
+                          <span className="truncate">
+                            {ro?.industry || "N/A"} • {ro?.companyName || "N/A"}
+                          </span>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="flex flex-col items-end gap-10">
-                      <>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="h-8 w-8 p-0">
-                              <span className="sr-only">Open menu</span>
-                              <MoreVertical className="h-4 w-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem
-                              onClick={() => {
-                                setData(ro);
-                                setIsOpen(true);
-                              }}
-                              className="text-[#A1238E] font-medium underline cursor-default hover:text-[#59044c]"
-                            >
-                              View details
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </>
-                      <div className="pr-2">
-                        {
-                          <GetStatusBadge
-                            status={
-                              ro?.detailsSubmitted ? "active" : "inactive"
-                            }
-                          />
-                        }
+                      {/* Status Badge */}
+                      <div className="ml-2">
+                        <GetStatusBadge
+                          status={ro?.detailsSubmitted ? "active" : "inactive"}
+                        />
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
     </section>
   );
 };

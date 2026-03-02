@@ -75,6 +75,28 @@ const GetStatusBadge = ({ status }: { status: string }) => {
           );
           break;
 
+        case "reviewed":
+          component = (
+            <Display
+              label={key}
+              color="#175CD3"
+              background="#EFF8FF"
+              dot="#2E90FA"
+            />
+          );
+          break;
+
+        case "reopened":
+          component = (
+            <Display
+              label={key}
+              color="#B54708"
+              background="#FFF4ED"
+              dot="#EF6820"
+            />
+          );
+          break;
+
         case "suspended":
         case "declined":
         case "cancelled":

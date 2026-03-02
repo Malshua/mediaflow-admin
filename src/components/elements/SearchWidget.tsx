@@ -44,7 +44,7 @@ const SearchWidget = ({
         placeholder={placeholder || "Search"}
         left_icon={
           <IoSearchOutline
-            className="text-[#32475C61] cursor-pointer"
+            className="text-muted-foreground cursor-pointer"
             onClick={searchTable}
           />
         }

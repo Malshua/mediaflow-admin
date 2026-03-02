@@ -36,7 +36,7 @@ const TextArea = React.forwardRef(function TextArea(
           {label && (
             <div className="flex items-center gap-0.5 text-sm">
               <label
-                className={`${labelClassName || 'text-[#2D3748]'} text-left`}
+                className={`${labelClassName || 'text-foreground'} text-left`}
               >
                 {label}
               </label>
@@ -56,8 +56,8 @@ const TextArea = React.forwardRef(function TextArea(
 
       <textarea
         className={`all__trans w-full rounded-md border px-4 py-2.5 text-sm focus:outline-0 ${
-          disabled ? 'bg-gray-200' : 'bg-transparent'
-        } ${error ? 'border-red-500' : 'border-gray-300 focus:border-primary-default'} ${className || 'h-32'}`}
+          disabled ? 'bg-muted' : 'bg-transparent'
+        } ${error ? 'border-red-500' : 'border-border focus:border-primary-default'} ${className || 'h-32'}`}
         ref={ref}
         placeholder={placeholder}
         disabled={disabled}

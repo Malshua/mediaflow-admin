@@ -17,7 +17,7 @@ export const useGetUsers = ({
   status?: string;
 }) => {
   const { token } = useAuth();
-  const endpoint = `${process.env.BASE_URL}/api/admin/users?page=${
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/users?page=${
     page_no || 1
   }&limit=${limit || 40}${searchText ? `&search=${searchText}` : ""}${
     status ? `&status=${status}` : ""
@@ -39,7 +39,7 @@ export const useGetSingleUser = ({
 }) => {
   const { token } = useAuth();
 
-  const endpoint = `${process.env.BASE_URL}/api/admin/users/${user_id}`;
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/users/${user_id}`;
   const query = useQuery({
     queryKey: ["single-user"],
     queryFn: () => serverRequest(token).get(endpoint),

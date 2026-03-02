@@ -117,9 +117,9 @@ const Campaigns = () => {
 
   return (
     <section className="mx-auto sm:px-5 md:px-10 pb-5 xl:px-20 border-x border-[#E2E8F0] pt-14">
-      <div className="bg-white p-5 shadow-sm rounded-lg mx-4 mt-10">
+      <div className="bg-card p-5 shadow-sm rounded-lg mx-4 mt-10">
         <div className="flex items-center justify-between mb-5 md:px-4">
-          <h1 className="font-bold text-lg md:text-xl text-gray-700">
+          <h1 className="font-bold text-lg md:text-xl text-foreground">
             All Campaigns
           </h1>
           <div>

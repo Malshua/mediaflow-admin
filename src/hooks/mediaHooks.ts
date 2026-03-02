@@ -11,7 +11,7 @@ export const useApproveMediaPlan = ({
   mediaPlanId: string | string[] | undefined;
 }) => {
   const { token } = useAuth();
-  const endpoint = `${process.env.BASE_URL}/api/admin/media-plans/${mediaPlanId}/approve`;
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/media-plans/${mediaPlanId}/approve`;
   const mutation = useMutation({
     mutationFn: (data) => serverRequest(token).post(endpoint, data),
   });
@@ -25,7 +25,7 @@ export const useRejectMediaPlan = ({
   mediaPlanId: string | string[] | undefined;
 }) => {
   const { token } = useAuth();
-  const endpoint = `${process.env.BASE_URL}/api/admin/media-plans/${mediaPlanId}/reject`;
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/media-plans/${mediaPlanId}/reject`;
   const mutation = useMutation({
     mutationFn: (data) => serverRequest(token).post(endpoint, data),
   });
@@ -39,9 +39,24 @@ export const useRepromptMediaPlan = ({
   mediaPlanId: string | string[] | undefined;
 }) => {
   const { token } = useAuth();
-  const endpoint = `${process.env.BASE_URL}/api/admin/media-plans/${mediaPlanId}/reprompt`;
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/media-plans/${mediaPlanId}/reprompt`;
   const mutation = useMutation({
     mutationFn: (data) => serverRequest(token).post(endpoint, data),
+  });
+
+  return mutation;
+};
+
+export const useUpdateMediaPlan = ({
+  mediaPlanId,
+}: {
+  mediaPlanId: string | string[] | undefined;
+}) => {
+  const { token } = useAuth();
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/media-plans/${mediaPlanId}`;
+  const mutation = useMutation({
+    mutationFn: (data: Record<string, any>) =>
+      serverRequest(token).patch(endpoint, data),
   });
 
   return mutation;
@@ -59,7 +74,7 @@ export const useGetMediaPlans = ({
   status?: string;
 }) => {
   const { token } = useAuth();
-  const endpoint = `${process.env.BASE_URL}/api/admin/media-plans?page=${
+  const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/api/admin/media-plans?page=${
     page_no || 1
   }&limit=${limit || 40}${searchText ? `&search=${searchText}` : ""}${
     status ? `&status=${status}` : ""
